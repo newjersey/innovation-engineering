@@ -1,7 +1,7 @@
 {
   "name": "innovation-engineering",
   "type": "module",
-  "version": "0.1.63",
+  "version": "0.1.64",
   "private": "true",
   "scripts": {
     "dev": "astro dev",
@@ -24,7 +24,7 @@
   "dependencies": {
     "@astrojs/starlight": "0.42.6",
     "@fontsource/public-sans": "5.3.0",
-    "astro": "7.4.1",
+    "astro": "7.4.7",
     "sharp": "0.35.5",
     "starlight-links-validator": "0.27.0"
   },

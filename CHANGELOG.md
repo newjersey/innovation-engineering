@@ -2,6 +2,8 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.1.64](https://github.com/newjersey/innovation-engineering/compare/v0.1.63...v0.1.64) (2026-12-01)
+
 ## [0.1.63](https://github.com/newjersey/innovation-engineering/compare/v0.1.62...v0.1.63) (2026-10-22)
 
 ### Documentation
