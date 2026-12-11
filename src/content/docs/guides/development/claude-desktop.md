@@ -100,13 +100,13 @@ or [Configure Codex](/innovation-engineering/guides/development/codex/).
 
 ## Step 1: Request access and your configuration file
 
-Go to [newjersey/internal-ops](https://github.com/newjersey/internal-ops),
-scroll down to **Platform Access**, and click it to open a new ticket. In the
-ticket:
+Open a [cloud account access or Claude setup request](https://github.com/newjersey/internal-ops/issues/new?template=25-access-cloud-account.yaml).
+In the ticket:
 
 - Identify the AWS account that will support your work (see
   [Before you begin](#before-you-begin)).
-- Give yourself a budget for AI spend.
+- Give your estimated monthly AI spend, the status of your functional director's
+  approval, and whether finance has been informed.
 - State whether you use macOS or Windows.
 
 :::note
