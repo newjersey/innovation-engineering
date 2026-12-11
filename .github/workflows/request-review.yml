@@ -9,7 +9,7 @@ on:
 jobs:
   request-director-reviewers:
     if: ${{ github.event.label.name == 'pr-review' }}
-    uses: newjersey/innovation-shared-actions/.github/workflows/pickaroo.yml@main
+    uses: newjersey/innovation-shared-actions/.github/workflows/pickaroo.yml@d062ab35b8a70c59c5af34343831509d58b3a700
     secrets: inherit
     permissions: {}
     with:
@@ -20,7 +20,7 @@ jobs:
   request-eng-reviewers:
     if: ${{ github.event.label.name == 'pr-review' }}
     needs: request-director-reviewers
-    uses: newjersey/innovation-shared-actions/.github/workflows/pickaroo.yml@main
+    uses: newjersey/innovation-shared-actions/.github/workflows/pickaroo.yml@d062ab35b8a70c59c5af34343831509d58b3a700
     secrets: inherit
     permissions: {}
     with:
@@ -31,7 +31,7 @@ jobs:
       slack_as_author: true
   pr-show:
     if: ${{ github.event.label.name == 'pr-show' }}
-    uses: newjersey/innovation-shared-actions/.github/workflows/pickaroo.yml@main
+    uses: newjersey/innovation-shared-actions/.github/workflows/pickaroo.yml@d062ab35b8a70c59c5af34343831509d58b3a700
     secrets: inherit
     permissions: {}
     with:
