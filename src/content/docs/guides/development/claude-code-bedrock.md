@@ -11,6 +11,12 @@ API key.
 
 You need to have requested access to an AWS account in order to use this tool, which means you will have needed to complete your state cybersecurity training.
 
+If you need AWS access or a permissions change, open a [cloud account access
+request](https://github.com/newjersey/internal-ops/issues/new?template=25-access-cloud-account.yaml).
+Include your estimated monthly AI spend, the status of your functional director's
+approval, and whether finance has been informed. If you already have the access
+you need, follow this guide without opening a ticket.
+
 :::caution
 
 Claude Code is not a supported tool or service, and while AWS itself is a procured platform, Claude Code is not a procured tool. Support for this tool by Tech Ops or other engineers is limited, and you may run into issues with this tool, especially if you're not on Claude Code's stable branch.
