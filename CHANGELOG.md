@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.1.66](https://github.com/newjersey/innovation-engineering/compare/v0.1.65...v0.1.66) (2026-12-11)
+
+### Documentation
+
+* direct Claude users to cloud access requests ([450bb58](https://github.com/newjersey/innovation-engineering/commit/450bb58c4c00b92651463a26673411b28381669a))
+
 ## [0.1.65](https://github.com/newjersey/innovation-engineering/compare/v0.1.64...v0.1.65) (2026-12-09)
 
 ## [0.1.64](https://github.com/newjersey/innovation-engineering/compare/v0.1.63...v0.1.64) (2026-12-01)
