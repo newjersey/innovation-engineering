@@ -1,20 +1,19 @@
 ---
-title: Give Claude Code read-only AWS access
+title: Give Agentic Tools read-only AWS access
 description:
-  Use the AWS MCP server with dedicated read-only roles so Claude Code can work
+  Use the AWS MCP server with dedicated read-only roles so tools like Claude Code can work
   in AWS accounts you choose with least-privilege permissions.
 sidebar:
   order: 4
 ---
 
-This guide shows you how to give Claude Code contained access to the AWS
+This guide shows you how to give agentic tools such as Claude Code contained access to the AWS
 accounts you choose, using the official `aws-mcp` server (the
 [MCP Proxy for AWS](https://github.com/aws/mcp-proxy-for-aws)) and extra AWS
-profiles that assume dedicated read-only IAM roles. Using the MCP server make is both easier to restrict Claude's access to AWS, and also improves its ability to interact with AWS via skills built in to the MCP plugin.
+profiles that assume dedicated read-only IAM roles. Using the MCP server make is both easier to restrict access to AWS, and also improves agents' abilities to interact with AWS via skills built in to the MCP plugin. The following guidance is given with Claude Code as an example, but could be applied to other tools as well. Refer to their documentation for specific guidance.
 
-Following the principle of least privilege, Claude gets read-only access to
-metadata, logs, metrics, and traces, but not to the data stored in your
-accounts.
+Following the principle of least privilege, these steps provide agents read-only access to
+metadata, logs, metrics, and traces in AWS accounts, but not to data stores.
 
 ## Before you begin
 
@@ -52,10 +51,9 @@ brew install awscli uv
 
 ## Install AWS skills and the MCP server
 
-The AWS CLI's Agent Toolkit installs AWS's skills for Claude Code (guidance on
+The AWS CLI's Agent Toolkit installs AWS's skills (guidance on
 CDK, IAM, Bedrock, etc.) and registers the `aws-mcp` server
-in one step. Skills installed this way load automatically when a task matches,
-so Claude doesn't have to remember to fetch them from the MCP server.
+in one step. Skills installed this way load automatically when a task matches.
 
 ```sh
 aws configure agent-toolkit
@@ -63,11 +61,10 @@ aws configure agent-toolkit
 
 Answer the prompts:
 
-1. **Agents to configure:** keep **Claude Code** selected (plus any other
-   agents you use).
-2. **Install default AWS skills:** yes. Skills are installed globally to
+1. **Agents to configure:** select the tool you use, e.g. **Claude Code**
+2. **Install default AWS skills:** yes. Skills are installed globally, e.g. to
    `~/.claude/skills`.
-3. **Configure AWS MCP server connection:** yes. This adds an `aws-mcp` entry
+3. **Configure AWS MCP server connection:** yes. For Claude Code this adds an `aws-mcp` entry
    to `~/.claude.json`, which we'll edit in Step 4
 4. **Keep AWS skills up to date automatically:** yes
 
@@ -86,7 +83,7 @@ for**.
 
 ## Create a read-only role for each account
 
-In order to prevent Claude from making changes to AWS accounts, we must create dedicated IAM roles for it to use with the MCP server. If you have the permissions to manage IAM, you can do this step yourself, else you'll likely need a [Tech Ops ticket](https://github.com/newjersey/internal-ops/issues/new?template=25-access-cloud-account.yaml).
+In order to prevent Agents from making changes to AWS accounts, we must create dedicated IAM roles for them to use with the MCP server. If you have the permissions to manage IAM, you can do this step yourself, else you'll likely need a [Tech Ops ticket](https://github.com/newjersey/internal-ops/issues/new?template=25-access-cloud-account.yaml).
 
 Below are two methods of creating roles: Manually via the console, or using a script that creates the role based on an existing SSO profile. Both create an IAM role with `ReadOnlyAccess` plus an inline `DenyDataReads` policy that denies data reads (S3 objects, DynamoDB items, Athena results, `rds-data`, Redshift Data, Timestream, Lake Formation). Its trust policy only lets the
 source profile's SSO role assume it. You can modify these policies if you need different permissions, but it's recommended to start with `ReadOnlyAccess`, and never give it the permission to directly create/modify/destroy resources.
@@ -172,12 +169,12 @@ region = us-east-1
 <details>
 <summary>Create roles for existing profiles using the AWS cli</summary>
 
-The script below creates the role based on an existing AWS profile you specify. It requires you to specify an existing profile and a name to give the role. Save the script as e.g. `create-claude-ro-role.sh` and make it executable
-(`chmod +x create-claude-ro-role.sh`):
+The script below creates the role based on an existing AWS profile you specify. It requires you to specify an existing profile and a name to give the role. Save the script as e.g. `create-agent-ro-role.sh` and make it executable
+(`chmod +x create-agent-ro-role.sh`):
 
 ```sh
 #!/usr/bin/env bash
-# Usage: ./create-claude-ro-role.sh <source-profile> <role-name>
+# Usage: ./create-agent-ro-role.sh <source-profile> <role-name>
 set -euo pipefail
 SRC="${1:?Usage: $0 <source-profile> <role-name>}" # e.g. "eng-dev"
 ROLE="${2:?Usage: $0 <source-profile> <role-name>}" # e.g. "YourName-Agents-ReadOnly"
@@ -219,7 +216,7 @@ if ! grep -q "^\[profile ${RO}\]" ~/.aws/config; then
 [profile ${RO}]
 role_arn = arn:aws:iam::${ACCOUNT}:role/${ROLE}
 source_profile = ${SRC}
-role_session_name = claude-agents
+role_session_name = ${ROLE}
 region = us-east-1
 EOF
 fi
@@ -234,7 +231,7 @@ Run it once per account. For example, if your name is Boo Ya and you have a
 profile named `eng-dev` for the Innov-Engineering-Dev account:
 
 ```sh
-./create-claude-ro-role.sh eng-dev BooYa-Agents-ReadOnly
+./create-agent-ro-role.sh eng-dev BooYa-Agents-ReadOnly
 ```
 
 This creates the `BooYa-Agents-ReadOnly` role and adds an `eng-dev-ro` profile to use for Claude or other agents.
@@ -288,6 +285,12 @@ skipped Step 2, add this entry under `mcpServers` yourself:
 has access to these profiles and rejects any other. It takes precedence over
 `AWS_PROFILE` and `--profile`.
 
+:::note
+
+You'll need to keep this list up to date yourself when configuring new profiles that you'd like agents to use.
+
+:::
+
 :::tip[Put a dev account first]
 
 The first profile in `AWS_MCP_PROXY_PROFILES` is the default profile, used
@@ -303,9 +306,9 @@ profile. Else it will use the default (first) profile.
 
 :::
 
-## Add MCP rules to `~/.claude/CLAUDE.md`
+## Add MCP rules to user-wide agent docs
 
-Extend the AWS section you added to `~/.claude/CLAUDE.md` in
+Extend the AWS section in `~/.claude/CLAUDE.md` from
 [Restrict Claude's access to AWS](/innovation-engineering/guides/development/claude-code-bedrock/#restrict-claudes-access-to-aws):
 
 ```markdown
@@ -337,5 +340,5 @@ Expected result: Claude calls the `aws-mcp` tools (not Bash) and reports the
 | Config changes or new profiles have no effect                | `/mcp` reconnect reuses the config loaded at startup                             | Fully quit and restart Claude Code                                                                                                                           |
 | MCP calls go to the wrong account or only one profile works  | Profiles were set in the server's `env` block and overridden by project settings | Move `AWS_MCP_PROXY_PROFILES` into `args` after `env`, as in Step 4                                                                                          |
 | Tools have no `aws_profile` argument                         | Only one profile is listed in `AWS_MCP_PROXY_PROFILES`                           | Expected with a single profile; list more than one to choose per call                                                                                        |
-| `AccessDenied` reading S3 objects, DynamoDB items, and so on | The role's `DenyDataReads` policy blocks data reads as intended                  | Read the data yourself with a cli command, or update the role to adjust the in-line policy to give explicit access if it's safe for Claude to read the data. |
+| `AccessDenied` reading S3 objects, DynamoDB items, and so on | The role's `DenyDataReads` policy blocks data reads as intended                  | Read the data yourself with a cli command, or update the role to adjust the in-line policy to give explicit access if it's safe for agents to read the data. |
 | `create-role` fails with `AccessDenied`                      | Your SSO role lacks IAM permissions (e.g. `AWSPowerUserAccess`)                  | Open a [cloud account access request](https://github.com/newjersey/internal-ops/issues/new?template=25-access-cloud-account.yaml)                            |
