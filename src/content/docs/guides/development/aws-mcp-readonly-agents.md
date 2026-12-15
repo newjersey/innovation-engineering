@@ -77,9 +77,7 @@ give you the command to run yourself.
 
 :::
 
-Expected result: the toolkit lists `Claude Code — ~/.claude/skills` under
-**Skills installed to** and `Claude Code` under **AWS MCP server configured
-for**.
+Expected result: the toolkit lists the install locations and the agents configured.
 
 ## Create a read-only role for each account
 
@@ -160,7 +158,7 @@ you created:
 [profile <source-profile>-ro]
 role_arn = arn:aws:iam::<ACCOUNT_ID>:role/<ROLE_NAME>
 source_profile = <source-profile>
-role_session_name = claude-agents
+role_session_name = <YourName>-Agent
 region = us-east-1
 ```
 
@@ -237,11 +235,11 @@ profile named `eng-dev` for the Innov-Engineering-Dev account:
 This creates the `BooYa-Agents-ReadOnly` role and adds an `eng-dev-ro` profile to use for Claude or other agents.
 
 Expected result: the final `aws sts get-caller-identity` prints an ARN for the
-new role (`assumed-role/BooYa-Agents-ReadOnly/claude-agents`).
+new role (`assumed-role/BooYa-Agents-ReadOnly/BooYa-Agents-ReadOnly`).
 
 ## Restrict the MCP server to your read-only profiles
 
-The toolkit's `aws-mcp` entry in `~/.claude.json` uses your default AWS
+The toolkit's `aws-mcp` entry in your Agent's user config (e.g. `~/.claude.json`) uses your default AWS
 credentials:
 
 ```json
@@ -260,7 +258,7 @@ credentials:
 }
 ```
 
-Edit it to run through `env` and list the `-ro` profiles Claude may use. If you
+Edit it to run through `env` rather than `uvx` directly and list the `-ro` profiles Claude may use. If you
 skipped Step 2, add this entry under `mcpServers` yourself:
 
 ```json
@@ -308,7 +306,7 @@ profile. Else it will use the default (first) profile.
 
 ## Add MCP rules to user-wide agent docs
 
-Extend the AWS section in `~/.claude/CLAUDE.md` from
+Extend the AWS section in your agent's user context file (e.g. `~/.claude/CLAUDE.md`) from
 [Restrict Claude's access to AWS](/innovation-engineering/guides/development/claude-code-bedrock/#restrict-claudes-access-to-aws):
 
 ```markdown
@@ -317,17 +315,15 @@ Extend the AWS section in `~/.claude/CLAUDE.md` from
   it (the proxy still accepts it).
 ```
 
-## Confirm Claude can reach AWS
+## Confirm the agent can reach AWS
 
-1. Fully quit and restart Claude Code. `/mcp` reconnect reuses the config
-   loaded at startup, so it doesn't pick up changes to `~/.claude.json` or new
-   profiles in `~/.aws/config`.
-2. Run `/mcp` and confirm `aws-mcp` is connected.
-3. Ask Claude:
+1. Fully quit and restart your agent.
+2. If using Claude, run `/mcp` and confirm `aws-mcp` is connected.
+3. Prompt the agent:
 
    > Use aws-mcp to call sts:GetCallerIdentity with the eng-dev-ro profile.
 
-Expected result: Claude calls the `aws-mcp` tools (not Bash) and reports the
+Expected result: The agent calls the `aws-mcp` tool (not Bash) and reports the
 `-ro` role ARN for that account.
 
 ---
@@ -337,7 +333,7 @@ Expected result: Claude calls the `aws-mcp` tools (not Bash) and reports the
 | Issue                                                        | Likely cause                                                                     | Fix                                                                                                                                                          |
 | ------------------------------------------------------------ | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Expired credentials error for a `-ro` profile                | The source profile's SSO session expired                                         | Run `aws sso login --profile <source-profile>` (e.g. `eng-dev` for `eng-dev-ro`)                                                                             |
-| Config changes or new profiles have no effect                | `/mcp` reconnect reuses the config loaded at startup                             | Fully quit and restart Claude Code                                                                                                                           |
+| Config changes or new profiles have no effect                | `/mcp` reconnect reuses the config loaded at startup                             | Fully quit and restart your agent                                                                                                                            |
 | MCP calls go to the wrong account or only one profile works  | Profiles were set in the server's `env` block and overridden by project settings | Move `AWS_MCP_PROXY_PROFILES` into `args` after `env`, as in Step 4                                                                                          |
 | Tools have no `aws_profile` argument                         | Only one profile is listed in `AWS_MCP_PROXY_PROFILES`                           | Expected with a single profile; list more than one to choose per call                                                                                        |
 | `AccessDenied` reading S3 objects, DynamoDB items, and so on | The role's `DenyDataReads` policy blocks data reads as intended                  | Read the data yourself with a cli command, or update the role to adjust the in-line policy to give explicit access if it's safe for agents to read the data. |
