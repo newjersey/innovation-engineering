@@ -93,8 +93,8 @@ accounts on the fly.
 :::
 
 If you're looking for the analogous CLI setups instead, see
-[Configure Claude Code](/innovation-engineering/guides/development/claude-code-bedrock/)
-or [Configure Codex](/innovation-engineering/guides/development/codex/).
+[Configure Claude Code](/innovation-engineering/guides/ai/claude-code-bedrock/)
+or [Configure Codex](/innovation-engineering/guides/ai/codex/).
 
 ---
 

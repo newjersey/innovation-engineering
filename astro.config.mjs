@@ -9,7 +9,12 @@ export default defineConfig({
   site: "https://newjersey.github.io",
   base: "/innovation-engineering",
   redirects: {
-    "/guides/claude-code-bedrock/": "/guides/development/claude-code-bedrock/",
+    "/guides/claude-code-bedrock/": "/guides/ai/claude-code-bedrock/",
+    "/guides/development/claude-code-bedrock/": "/guides/ai/claude-code-bedrock/",
+    "/guides/development/claude-desktop/": "/guides/ai/claude-desktop/",
+    "/guides/development/codex/": "/guides/ai/codex/",
+    "/guides/development/chatgpt-app/": "/guides/ai/chatgpt-app/",
+    "/guides/development/eng-claude-skills/": "/guides/ai/eng-claude-skills/",
   },
   integrations: [
     starlight({
@@ -47,14 +52,19 @@ export default defineConfig({
           label: "Guides",
           items: [
             {
-              label: "Getting Started",
-              collapsed: false,
+              label: "Getting started",
+              collapsed: true,
               items: [{ autogenerate: { directory: "guides/getting-started" } }],
             },
             {
-              label: "Agency Collaboration",
+              label: "Agency collaboration",
               collapsed: true,
               items: [{ autogenerate: { directory: "guides/agency-collaboration" } }],
+            },
+            {
+              label: "AI tools",
+              collapsed: true,
+              items: [{ autogenerate: { directory: "guides/ai" } }],
             },
             {
               label: "Development",
@@ -67,7 +77,7 @@ export default defineConfig({
               items: [{ autogenerate: { directory: "guides/github-actions" } }],
             },
             {
-              label: "Monitoring & Analytics",
+              label: "Monitoring & analytics",
               collapsed: true,
               items: [{ autogenerate: { directory: "guides/monitoring" } }],
             },
