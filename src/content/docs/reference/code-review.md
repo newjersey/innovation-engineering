@@ -98,6 +98,10 @@ It is the reviewee’s responsibility to squash all work into a single deployabl
 
 In the case of a large PR that is hard to break down, you should work to make it easier to review, e.g. setting up a synchronous meeting to go over code, breaking the PR into commits and asking for reviewers to review by each commit, or adding instructions on what to focus on in the PR description.
 
+### AI self-review before requesting review
+
+Before requesting human review, consider running the [`pr-review` Claude skill](https://github.com/newjersey/eng-claude-skills) on your branch. This gives you an automated pre-review pass that catches issues you can fix yourself, before a human reviewer has to spend time on them. You are expected to resolve or dismiss AI review comments before requesting human review. This prevents AI review from creating more noise for human reviewers to look through.
+
 ### Responding to a review
 
 Do your best to acknowledge all comments in a review, whether you address them in this PR or not. Changing code to satisfy the comment will be dependent on the type of request.
