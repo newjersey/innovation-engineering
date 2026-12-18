@@ -40,7 +40,7 @@ Confirm:
   - Install via Homebrew if not installed (`brew install --cask codex`)
 
 If you are looking for the analogous Claude Code setup, see
-[Configure Claude Code](/innovation-engineering/guides/development/claude-code-bedrock/).
+[Configure Claude Code](/innovation-engineering/guides/ai/claude-code-bedrock/).
 
 ---
 

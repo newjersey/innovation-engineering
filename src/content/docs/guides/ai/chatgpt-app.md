@@ -10,7 +10,7 @@ through its local Work/Codex integration, so credentials and usage stay in
 your AWS account instead of using an OpenAI consumer account or API key for
 model requests.
 
-Complete [Configure Codex](/innovation-engineering/guides/development/codex/)
+Complete [Configure Codex](/innovation-engineering/guides/ai/codex/)
 before following this guide. The Codex guide is the source of truth for AWS
 access, Bedrock model configuration, and general troubleshooting. This guide
 covers the additional configuration needed by the ChatGPT desktop app.
@@ -44,7 +44,7 @@ Confirm:
 - You have completed [Set up AWS CLI with SSO](/innovation-engineering/guides/development/aws-sso/)
   and can authenticate to AWS.
 - You have completed the setup in
-  [Configure Codex](/innovation-engineering/guides/development/codex/).
+  [Configure Codex](/innovation-engineering/guides/ai/codex/).
 - Homebrew is installed (`brew --version`).
 - You know which AWS account will fund your work and have a budget in mind
   for your AI spend.
@@ -138,7 +138,7 @@ If the request fails:
 2. Run `aws sso login --profile <profile-name>` again.
 3. Fully quit and reopen ChatGPT app.
 4. Recheck the Bedrock model and Region configuration in
-   [Configure Codex](/innovation-engineering/guides/development/codex/).
+   [Configure Codex](/innovation-engineering/guides/ai/codex/).
 
 ## Daily use
 
@@ -155,7 +155,7 @@ ChatGPT app before sending another message.
 ## Sources
 
 For the shared Codex and Bedrock setup, see
-[Configure Codex](/innovation-engineering/guides/development/codex/).
+[Configure Codex](/innovation-engineering/guides/ai/codex/).
 
 For the ChatGPT desktop app's Amazon Bedrock integration, see the official
 [Amazon Bedrock documentation for ChatGPT Work and Codex](https://learn.chatgpt.com/docs/amazon-bedrock).
