@@ -2,7 +2,7 @@
   "name": "innovation-engineering",
   "type": "module",
   "version": "0.1.67",
-  "packageManager": "pnpm@12.29.0",
+  "packageManager": "pnpm@12.30.1",
   "private": "true",
   "scripts": {
     "dev": "astro dev",
@@ -23,17 +23,17 @@
     ]
   },
   "dependencies": {
-    "@astrojs/starlight": "0.43.2",
+    "@astrojs/starlight": "0.43.4",
     "@fontsource/public-sans": "5.3.1",
-    "astro": "7.5.0",
+    "astro": "7.5.3",
     "sharp": "0.35.6",
     "starlight-links-validator": "0.27.2"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
-    "commit-and-tag-version": "13.6.0",
+    "@biomejs/biome": "2.6.11",
+    "commit-and-tag-version": "13.6.2",
     "husky": "9.1.7",
-    "lint-staged": "17.7.0",
-    "markdownlint-cli2": "0.24.2"
+    "lint-staged": "17.7.1",
+    "markdownlint-cli2": "0.25.0"
   }
 }
