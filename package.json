@@ -1,7 +1,7 @@
 {
   "name": "innovation-engineering",
   "type": "module",
-  "version": "0.1.68",
+  "version": "0.1.69",
   "packageManager": "pnpm@12.30.1",
   "private": "true",
   "scripts": {
