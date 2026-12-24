@@ -200,7 +200,7 @@ impenetrable security boundary on its own.
 
 To give Claude contained, read-only AWS access instead, set up these
 restrictions first, then follow
-[Give Claude Code read-only AWS access](/innovation-engineering/guides/development/claude-code-aws-mcp/).
+[Give agentic tools read-only AWS access](/innovation-engineering/guides/ai/aws-mcp-readonly-agents/).
 
 :::
 
@@ -235,7 +235,7 @@ Add deny rules to `~/.claude/settings.json`:
 }
 ```
 
-Deny rules awlays override allow rules. The `Read` rule stops
+Deny rules always override allow rules. The `Read` rule stops
 Claude from reading your profiles and SSO cache with its file tools. You can still explicitly run commands in Claude
 after the `!` character to skip permission checks, so `! aws sso login` will still work to refresh existing credentials.
 
@@ -273,7 +273,7 @@ may approve without asking you.
 
 :::note[Claude Code earlier than v2.1.341]
 
-If you're Claude Code version is older than v2.1.341, you'll need to update it or explicitly add a `credentials` entry inside `sandbox`.
+If your Claude Code version is older than v2.1.341, you'll need to update it or explicitly add a `credentials` entry inside `sandbox`.
 Later versions [hide `~/.aws` from sandboxed commands by default](https://code.claude.com/docs/en/sandbox-reference#credentials-hidden-by-default).
 
 ```json

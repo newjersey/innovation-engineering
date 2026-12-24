@@ -1,5 +1,5 @@
 ---
-title: Give Agentic Tools read-only AWS access
+title: Give agentic tools read-only AWS access
 description:
   Use the AWS MCP server with dedicated read-only roles so tools like Claude Code can work
   in AWS accounts you choose with least-privilege permissions.
@@ -10,7 +10,7 @@ sidebar:
 This guide shows you how to give agentic tools such as Claude Code contained access to the AWS
 accounts you choose, using the official `aws-mcp` server (the
 [MCP Proxy for AWS](https://github.com/aws/mcp-proxy-for-aws)) and extra AWS
-profiles that assume dedicated read-only IAM roles. Using the MCP server make is both easier to restrict access to AWS, and also improves agents' abilities to interact with AWS via skills built in to the MCP plugin. The following guidance is given with Claude Code as an example, but could be applied to other tools as well. Refer to their documentation for specific guidance.
+profiles that assume dedicated read-only IAM roles. Using the MCP server make is both easier to restrict access to AWS, and also improves agents' abilities to interact with AWS via skills built into the MCP plugin. The following guidance is given with Claude Code as an example, but could be applied to other tools as well. Refer to their documentation for specific guidance.
 
 Following the principle of least privilege, these steps provide agents read-only access to
 metadata, logs, metrics, and traces in AWS accounts, but not to data stores.
@@ -20,7 +20,7 @@ metadata, logs, metrics, and traces in AWS accounts, but not to data stores.
 Confirm:
 
 - You have completed
-  [Restrict Claude's access to AWS](/innovation-engineering/guides/development/claude-code-bedrock/#restrict-claudes-access-to-aws).
+  [Restrict Claude's access to AWS](/innovation-engineering/guides/ai/claude-code-bedrock/#restrict-claudes-access-to-aws).
   Without those restrictions, Claude can bypass the MCP server and use
   your full SSO access through the AWS CLI.
 - You have an AWS profile for each account you want to provide Claude access to in `~/.aws/config`. See
@@ -30,8 +30,7 @@ Confirm:
 :::caution[IAM permissions required]
 
 Creating the read-only roles needs `iam:GetRole`, `iam:CreateRole`,
-`iam:AttachRolePolicy`, and `iam:PutRolePolicy` in each account. Roles such as
-`AWSPowerUserAccess` don't include IAM permissions.
+`iam:AttachRolePolicy`, and `iam:PutRolePolicy` in each account. Roles such as our normal defaults (non-admins) don't include IAM permissions.
 
 If you don't have them, open a
 [cloud account access request](https://github.com/newjersey/internal-ops/issues/new?template=25-access-cloud-account.yaml)
@@ -71,7 +70,7 @@ Answer the prompts:
 :::caution
 
 Some skills describe procedures in AWS CLI syntax. With the deny rules from
-[Restrict Claude's access to AWS](/innovation-engineering/guides/development/claude-code-bedrock/#restrict-claudes-access-to-aws)
+[Restrict Claude's access to AWS](/innovation-engineering/guides/ai/claude-code-bedrock/#restrict-claudes-access-to-aws)
 in place, Claude should run the equivalent through the `aws-mcp` tools, or
 give you the command to run yourself.
 
@@ -226,10 +225,10 @@ aws sts get-caller-identity --profile "$RO"
 </details>
 
 Run it once per account. For example, if your name is Boo Ya and you have a
-profile named `eng-dev` for the Innov-Engineering-Dev account:
+profile named `Innov-Project-Dev` for a Innov-Project-Dev account:
 
 ```sh
-./create-agent-ro-role.sh eng-dev BooYa-Agents-ReadOnly
+./create-agent-ro-role.sh Innov-Project-Dev BooYa-Agents-ReadOnly
 ```
 
 This creates the `BooYa-Agents-ReadOnly` role and adds an `eng-dev-ro` profile to use for Claude or other agents.
@@ -292,7 +291,7 @@ You'll need to keep this list up to date yourself when configuring new profiles 
 :::tip[Put a dev account first]
 
 The first profile in `AWS_MCP_PROXY_PROFILES` is the default profile, used
-whenever Claude doesn't provide an `aws_profile` argument in MCP calls, so it's recommend you list the profile for a dev account first.
+whenever Claude doesn't provide an `aws_profile` argument in MCP calls, so it's recommended you list the profile for a dev account first.
 
 :::
 
@@ -307,7 +306,7 @@ profile. Else it will use the default (first) profile.
 ## Add MCP rules to user-wide agent docs
 
 Extend the AWS section in your agent's user context file (e.g. `~/.claude/CLAUDE.md`) from
-[Restrict Claude's access to AWS](/innovation-engineering/guides/development/claude-code-bedrock/#restrict-claudes-access-to-aws):
+[Restrict Claude's access to AWS](/innovation-engineering/guides/ai/claude-code-bedrock/#restrict-claudes-access-to-aws):
 
 ```markdown
 - ALWAYS use the `aws-mcp` tools for AWS work, NEVER the AWS CLI.
@@ -337,4 +336,4 @@ Expected result: The agent calls the `aws-mcp` tool (not Bash) and reports the
 | MCP calls go to the wrong account or only one profile works  | Profiles were set in the server's `env` block and overridden by project settings | Move `AWS_MCP_PROXY_PROFILES` into `args` after `env`, as in Step 4                                                                                          |
 | Tools have no `aws_profile` argument                         | Only one profile is listed in `AWS_MCP_PROXY_PROFILES`                           | Expected with a single profile; list more than one to choose per call                                                                                        |
 | `AccessDenied` reading S3 objects, DynamoDB items, and so on | The role's `DenyDataReads` policy blocks data reads as intended                  | Read the data yourself with a cli command, or update the role to adjust the in-line policy to give explicit access if it's safe for agents to read the data. |
-| `create-role` fails with `AccessDenied`                      | Your SSO role lacks IAM permissions (e.g. `AWSPowerUserAccess`)                  | Open a [cloud account access request](https://github.com/newjersey/internal-ops/issues/new?template=25-access-cloud-account.yaml)                            |
+| `create-role` fails with `AccessDenied`                      | Your SSO role lacks IAM permissions                                              | Open a [cloud account access request](https://github.com/newjersey/internal-ops/issues/new?template=25-access-cloud-account.yaml)                            |
