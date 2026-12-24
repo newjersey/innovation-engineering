@@ -3,6 +3,8 @@ title: Set up AWS CLI with SSO
 description:
   Configure AWS CLI profiles using IAM Identity Center so you can authenticate
   to AWS accounts without long-lived credentials.
+sidebar:
+  order: 2
 ---
 
 This guide walks you through setting up AWS CLI SSO profiles using IAM Identity
